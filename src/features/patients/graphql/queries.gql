@@ -1,0 +1,75 @@
+fragment UserBasic on User {
+  id
+  name
+  username
+  email
+}
+
+fragment UserDetails on User {
+  ...UserBasic
+  phone
+  website
+  company {
+    name
+    catchPhrase
+    bs
+  }
+  address {
+    street
+    suite
+    city
+    zipcode
+    geo {
+      lat
+      lng
+    }
+  }
+}
+
+query GetUsers($options: PageQueryOptions) {
+  users(options: $options) {
+    data {
+      ...UserBasic
+    }
+    meta {
+      totalCount
+    }
+    links {
+      first {
+        page
+        limit
+      }
+      prev {
+        page
+        limit
+      }
+      next {
+        page
+        limit
+      }
+      last {
+        page
+        limit
+      }
+    }
+  }
+}
+
+# Query to get a single user by ID
+query GetUser($id: ID!) {
+  user(id: $id) {
+    ...UserDetails
+  }
+}
+
+# Query with search and filtering
+query SearchUsers($options: PageQueryOptions) {
+  users(options: $options) {
+    data {
+      ...UserBasic
+    }
+    meta {
+      totalCount
+    }
+  }
+}

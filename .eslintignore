@@ -1,0 +1,11 @@
+.idea
+src/generated/**
+src/features/patients/graphql/schema.graphql
+src/features/patients/graphql/schema.json
+node_modules/
+.eslintrc.cjs
+postcss.config.js
+tailwind.config.js
+vite.config.ts
+codegen.ts
+

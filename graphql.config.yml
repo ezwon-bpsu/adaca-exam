@@ -1,0 +1,8 @@
+schema: remote-schema.graphql
+extensions:
+  endpoints:
+    dev:
+      url: https://graphqlzero.almansi.me/api
+      headers:
+        user-agent: JS GraphQL
+      introspect: true

@@ -1,0 +1,19 @@
+
+# Create a new user
+mutation CreateUser($input: CreateUserInput!) {
+    createUser(input: $input) {
+        ...UserDetails
+    }
+}
+
+# Update an existing user
+mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {
+    updateUser(id: $id, input: $input) {
+        ...UserDetails
+    }
+}
+
+# Delete a user
+mutation DeleteUser($id: ID!) {
+    deleteUser(id: $id)
+}

@@ -1,0 +1,9 @@
+# Node
+node_modules/
+**/node_modules/
+**/.vite/
+*/.vite/
+src/logs/**
+.idea/
+/dist/
+dist/
